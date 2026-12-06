@@ -1,0 +1,25 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "mappetta/map",
+	"title": "Places Map (Mappetta)",
+	"category": "widgets",
+	"icon": "location-alt",
+	"description": "A free OpenStreetMap map of your places, with clustering, search and region filters. No API key needed.",
+	"keywords": [ "map", "places", "openstreetmap", "locations", "store locator" ],
+	"textdomain": "mappetta",
+	"attributes": {
+		"height": { "type": "number", "default": 560 },
+		"search": { "type": "boolean", "default": true },
+		"filters": { "type": "boolean", "default": true },
+		"stats": { "type": "boolean", "default": true },
+		"fit": { "type": "string", "enum": [ "all", "main" ], "default": "all" },
+		"region": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"align": [ "wide", "full" ],
+		"spacing": { "margin": true }
+	},
+	"editorScript": "mappetta-block-editor"
+}

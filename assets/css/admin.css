@@ -1,0 +1,15 @@
+/* Mappetta — admin screens. */
+.mappetta-admin-map {
+	height: 360px;
+	margin-top: 10px;
+	border: 1px solid #c3c4c7;
+	border-radius: 4px;
+}
+
+.mappetta-geocode-result { margin-left: 10px; }
+.mappetta-geocode-result.is-ok { color: #007017; }
+.mappetta-geocode-result.is-error { color: #b32d2e; }
+
+.mappetta-missing { color: #b32d2e; }
+
+.mappetta-import-report { max-height: 260px; overflow: auto; }

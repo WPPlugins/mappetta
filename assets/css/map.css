@@ -1,0 +1,166 @@
+/* Mappetta — the public map.
+   Every colour is a custom property: a theme can restyle the whole map by
+   setting them on .mappetta (or on :root). Fonts are inherited from the theme. */
+.mappetta {
+	--mappetta-bg: #fff;
+	--mappetta-text: #1d2327;
+	--mappetta-muted: #646970;
+	--mappetta-border: #dcdcde;
+	--mappetta-accent: #2271b1;
+	--mappetta-accent-text: #fff;
+	--mappetta-radius: 12px;
+	margin: 0 0 1.5em;
+}
+
+.mappetta [hidden] { display: none !important; }
+
+/* --- top bar: numbers on the left, search on the right --------------- */
+.mappetta__bar {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: flex-end;
+	justify-content: space-between;
+	gap: 16px 32px;
+	margin-bottom: 16px;
+}
+
+.mappetta__stats { display: flex; gap: 28px; margin: 0; }
+.mappetta__stats div { display: flex; flex-direction: column; }
+.mappetta__stats dt {
+	font-size: clamp(28px, 4vw, 40px);
+	font-weight: 700;
+	line-height: 1;
+	color: var(--mappetta-text);
+	font-variant-numeric: tabular-nums;
+}
+.mappetta__stats div:first-child dt { color: var(--mappetta-accent); }
+.mappetta__stats dd {
+	margin: 4px 0 0;
+	font-size: 13px;
+	letter-spacing: .08em;
+	text-transform: uppercase;
+	color: var(--mappetta-muted);
+}
+
+.mappetta__search { position: relative; flex: 1 1 240px; max-width: 340px; margin: 0; }
+.mappetta__search input {
+	box-sizing: border-box;
+	width: 100%;
+	font: inherit;
+	font-size: 16px;
+	padding: 11px 16px;
+	border: 1px solid var(--mappetta-border);
+	border-radius: 999px;
+	background: var(--mappetta-bg);
+	color: var(--mappetta-text);
+}
+.mappetta__search input:focus-visible {
+	outline: 2px solid var(--mappetta-accent);
+	outline-offset: 2px;
+}
+
+/* --- region pills -------------------------------------------------------- */
+.mappetta__filters { margin-bottom: 16px; }
+.mappetta__regions { display: flex; flex-wrap: wrap; gap: 8px; }
+.mappetta__region,
+.mappetta__more {
+	font: inherit;
+	font-size: 14px;
+	line-height: 1;
+	cursor: pointer;
+	background: var(--mappetta-bg);
+	color: var(--mappetta-text);
+	border: 1px solid var(--mappetta-border);
+	border-radius: 999px;
+	padding: 9px 14px;
+	transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+.mappetta__region span { margin-left: 6px; font-size: 12px; color: var(--mappetta-muted); font-variant-numeric: tabular-nums; }
+.mappetta__region:hover,
+.mappetta__more:hover { border-color: var(--mappetta-text); }
+.mappetta__region:focus-visible,
+.mappetta__more:focus-visible,
+.mappetta__reset:focus-visible {
+	outline: 2px solid var(--mappetta-accent);
+	outline-offset: 2px;
+}
+.mappetta__region.is-selected {
+	background: var(--mappetta-accent);
+	border-color: var(--mappetta-accent);
+	color: var(--mappetta-accent-text);
+}
+.mappetta__region.is-selected span { color: inherit; opacity: .8; }
+.mappetta__more { background: transparent; border-style: dashed; color: var(--mappetta-muted); }
+
+.mappetta__status {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: baseline;
+	gap: 12px;
+	margin: 0 0 12px;
+	font-size: 15px;
+	color: var(--mappetta-muted);
+}
+.mappetta__status strong { color: var(--mappetta-text); }
+.mappetta__reset {
+	font: inherit;
+	font-size: 14px;
+	cursor: pointer;
+	background: none;
+	border: 0;
+	padding: 0;
+	color: var(--mappetta-accent);
+	text-decoration: underline;
+	text-underline-offset: 3px;
+}
+
+/* --- the map ------------------------------------------------------------ */
+.mappetta__map {
+	position: relative;
+	z-index: 0; /* keeps Leaflet's panes below sticky headers and menus */
+	border: 1px solid var(--mappetta-border);
+	border-radius: var(--mappetta-radius);
+	overflow: hidden;
+	background: #f6f7f7;
+}
+.mappetta__map .leaflet-container,
+.mappetta .leaflet-container { font: inherit; }
+
+.mappetta__none,
+.mappetta-empty { margin: 12px 0 0; color: var(--mappetta-muted); }
+
+.mappetta__popup { line-height: 1.45; }
+.mappetta__popup-name { display: block; font-size: 16px; margin-bottom: 2px; }
+.mappetta__popup span { display: block; font-size: 14px; color: var(--mappetta-muted); }
+.mappetta .leaflet-popup-content-wrapper { border-radius: 10px; }
+
+/* --- clusters: round bubbles in the accent colour, bigger when busier --- */
+.mappetta .marker-cluster {
+	background-clip: padding-box;
+	border-radius: 21px;
+	background: rgba(34, 113, 177, .25);
+	background: color-mix(in srgb, var(--mappetta-accent) 25%, transparent);
+}
+.mappetta .marker-cluster div {
+	width: 30px;
+	height: 30px;
+	margin: 5px;
+	border-radius: 50%;
+	text-align: center;
+	background: var(--mappetta-accent);
+	color: var(--mappetta-accent-text);
+	font-weight: 700;
+	font-size: 12px;
+}
+.mappetta .marker-cluster span { line-height: 30px; }
+.mappetta .marker-cluster-medium { border-radius: 25px; }
+.mappetta .marker-cluster-medium div { width: 38px; height: 38px; font-size: 13px; }
+.mappetta .marker-cluster-medium span { line-height: 38px; }
+.mappetta .marker-cluster-large { border-radius: 29px; }
+.mappetta .marker-cluster-large div { width: 46px; height: 46px; font-size: 14px; }
+.mappetta .marker-cluster-large span { line-height: 46px; }
+
+@media (prefers-reduced-motion: reduce) {
+	.mappetta__region,
+	.mappetta__more { transition: none; }
+}
